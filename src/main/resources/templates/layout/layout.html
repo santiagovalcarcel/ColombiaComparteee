@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(contenido)">
+
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Latinoamérica Comparte</h2>
+
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/contactos}">Solicitudes</a>
+        <a th:href="@{/testimonios}">Testimonios</a>
+        <a th:href="@{/noticias}">Noticias</a>
+
+    </div>
+
+
+    <!-- CONTENIDO -->
+    <div class="main-content">
+        <div th:replace="${contenido}"></div>
+    </div>
+
+</div>
+
+</body>
+</html>

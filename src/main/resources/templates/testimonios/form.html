@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Testimonio</title>
+
+    <style>
+
+        body{
+            background:#020b2d;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            font-family:Arial;
+            color:white;
+        }
+
+        .formulario{
+            background:#1e293b;
+            padding:40px;
+            width:500px;
+            border-radius:15px;
+        }
+
+        h1{
+            margin-bottom:25px;
+        }
+
+        input,
+        textarea{
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border:none;
+            border-radius:8px;
+            background:#334155;
+            color:white;
+        }
+
+        .botones{
+            display:flex;
+            gap:10px;
+        }
+
+        .btn{
+            padding:10px 15px;
+            border:none;
+            border-radius:8px;
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .guardar{
+            background:#3b82f6;
+        }
+
+        .cancelar{
+            background:#dc2626;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="formulario">
+
+    <h1 th:text="${testimonio.id} != null ? 'Editar Testimonio' : 'Nuevo Testimonio'"></h1>
+
+    <form th:action="@{/testimonios/guardar}"
+          th:object="${testimonio}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <input type="text"
+               th:field="*{nombre}"
+               placeholder="Nombre">
+
+        <input type="text"
+               th:field="*{fotoUrl}"
+               placeholder="Emoji o URL">
+
+        <input type="text"
+               th:field="*{pais}"
+               placeholder="País">
+
+        <input type="text"
+               th:field="*{redes}"
+               placeholder="@usuario">
+
+        <textarea th:field="*{descripcion}"
+                  placeholder="Descripción"></textarea>
+
+        <div class="botones">
+
+            <button type="submit" class="btn guardar">
+                Guardar
+            </button>
+
+            <a href="/testimonios" class="btn cancelar">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

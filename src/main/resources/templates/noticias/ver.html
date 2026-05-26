@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ver Noticia</title>
+
+    <style>
+
+        body{
+            background:#081028;
+            color:white;
+            font-family:Arial;
+            margin:0;
+        }
+
+        .container{
+            width:700px;
+            margin:50px auto;
+            background:#1c2438;
+            padding:30px;
+            border-radius:15px;
+        }
+
+        img{
+            width:100%;
+            border-radius:12px;
+            margin-bottom:20px;
+        }
+
+        a{
+            color:#3b82f6;
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 th:text="${noticia.titulo}"></h1>
+
+    <p>
+        <b>Resumen:</b>
+        <span th:text="${noticia.resumen}"></span>
+    </p>
+
+    <p>
+        <b>Fecha:</b>
+        <span th:text="${noticia.fechaPublicacion}"></span>
+    </p>
+
+    <p>
+        <b>Estado:</b>
+        <span th:text="${noticia.estado}"></span>
+    </p>
+
+    <img th:src="${noticia.imagenUrl}">
+
+    <p th:text="${noticia.contenido}"></p>
+
+    <a href="/noticias">
+        ← Volver
+    </a>
+
+</div>
+
+</body>
+</html>

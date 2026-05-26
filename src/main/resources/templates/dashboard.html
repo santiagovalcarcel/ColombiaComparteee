@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Latinoamérica<br>Comparte</h2>
+
+        <a href="/dashboard" class="active">Dashboard</a>
+        <a href="/contactos">Solicitudes</a>
+        <a href="/testimonios">Testimonios</a>
+        <a href="/noticias">Noticias</a>
+
+        <a href="/logout" class="logout">Cerrar sesión</a>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="main">
+
+        <h1>Dashboard</h1>
+        <p>Bienvenido, Administrador 👋</p>
+
+        <!-- CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon blue">📁</div>
+                <h2>5</h2>
+                <span>Solicitudes</span>
+            </div>
+
+            <div class="card">
+                <div class="icon green">💬</div>
+                <h2>3</h2>
+                <span>Testimonios</span>
+            </div>
+
+            <div class="card">
+                <div class="icon orange">📰</div>
+                <h2>3</h2>
+                <span>Noticias</span>
+            </div>
+
+            <div class="card">
+                <div class="icon purple">✔</div>
+                <h2>2</h2>
+                <span>Publicadas</span>
+            </div>
+
+        </div>
+
+        <!-- LISTAS -->
+        <div class="grid">
+
+            <div class="box">
+                <h3>Solicitudes Recientes</h3>
+                <ul>
+                    <li>María González <span class="tag blue">Voluntariado</span></li>
+                    <li>Carlos Rodríguez <span class="tag">Donación</span></li>
+                    <li>Ana Martínez <span class="tag purple">Aliado</span></li>
+                </ul>
+            </div>
+
+            <div class="box">
+                <h3>Noticias Recientes</h3>
+                <ul>
+                    <li>Programa de becas <span class="tag green">Publicado</span></li>
+                    <li>Alianza UNICEF <span class="tag green">Publicado</span></li>
+                    <li>Expansión LATAM <span class="tag orange">Borrador</span></li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

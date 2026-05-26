@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Testimonios</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: #0f172a;
+            color: white;
+        }
+
+        .container{
+            display:flex;
+            min-height:100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 290px;
+            height: 100vh;
+            background-color: #1e293b;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h1{
+            font-size:24px;
+            margin-bottom:40px;
+            line-height:1.2;
+        }
+
+        .menu{
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+
+        .menu a{
+            text-decoration:none;
+            color:white;
+            padding:14px 16px;
+            border-radius:12px;
+            transition:0.3s;
+        }
+
+        .menu a:hover{
+            background:#2563eb;
+        }
+
+        .menu .active{
+            background:#3b82f6;
+        }
+
+        /* CONTENT */
+
+        .content{
+            flex:1;
+            padding:40px;
+        }
+
+        .top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:30px;
+        }
+
+        h2{
+            font-size:35px;
+            font-weight:bold;
+        }
+
+        .btn{
+            padding:12px 22px;
+            border:none;
+            border-radius:10px;
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .btn-primary{
+            background:#3b82f6;
+        }
+
+        .btn-primary:hover{
+            background:#2563eb;
+        }
+
+        .btn-edit{
+            background:#16a34a;
+        }
+
+        .btn-delete{
+            background:#dc2626;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:#111827;
+            border-radius:12px;
+            overflow:hidden;
+        }
+
+        th{
+            background:#1f2937;
+            padding:15px;
+            text-align:left;
+            font-size:15px;
+        }
+
+        td{
+            padding:15px;
+            border-top:1px solid #1e293b;
+            font-size:14px;
+        }
+
+        tr:hover{
+            background:#1e293b;
+        }
+
+        .actions{
+            display:flex;
+            gap:10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h1>Latinoamérica<br>Comparte</h1>
+
+        <nav class="menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/contactos">Solicitudes</a>
+            <a href="/testimonios" class="active">Testimonios</a>
+            <a href="/noticias">Noticias</a>
+        </nav>
+
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+        <div class="top">
+
+            <h2>Lista de Testimonios</h2>
+
+            <a href="/testimonios/crear" class="btn btn-primary">
+                Nuevo Testimonio
+            </a>
+
+        </div>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Foto</th>
+                <th>País</th>
+                <th>Redes</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="t : ${testimonios}">
+
+                <td th:text="${t.id}">1</td>
+
+                <td th:text="${t.nombre}">Nombre</td>
+
+                <td th:text="${t.fotoUrl}">Foto</td>
+
+                <td th:text="${t.pais}">País</td>
+
+                <td th:text="${t.redes}">@usuario</td>
+
+                <td th:text="${t.descripcion}">Descripción</td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <a th:href="@{/testimonios/editar/{id}(id=${t.id})}"
+                           class="btn btn-edit">
+                            Editar
+                        </a>
+
+                        <a th:href="@{/testimonios/eliminar/{id}(id=${t.id})}"
+                           class="btn btn-delete">
+                            Eliminar
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </main>
+
+</div>
+
+</body>
+</html>

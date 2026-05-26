@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Noticias</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family: Arial;
+            background:#0f172a;
+            color:white;
+        }
+
+        .container{
+            display:flex;
+        }
+
+        .sidebar{
+            width:250px;
+            min-height:100vh;
+            background:#1e293b;
+            padding:20px;
+        }
+
+        .sidebar h2{
+            color:white;
+        }
+
+        .menu-item{
+            display:block;
+            padding:12px;
+            margin-top:10px;
+            border-radius:10px;
+            color:white;
+            text-decoration:none;
+        }
+
+        .menu-item:hover{
+            background:#2d3a57;
+        }
+
+        .active{
+            background:#3b82f6;
+        }
+
+        .content{
+            flex:1;
+            padding:30px;
+        }
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            padding:10px 18px;
+            border:none;
+            border-radius:8px;
+            color:white;
+            cursor:pointer;
+            text-decoration:none;
+            font-size:14px;
+        }
+
+        .btn-primary{
+            background:#3b82f6;
+        }
+
+        .btn-view{
+            background:#2563eb;
+        }
+
+        .btn-edit{
+            background:#16a34a;
+        }
+
+        .btn-delete{
+            background:#dc2626;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:#111827;
+            border-radius:12px;
+            overflow:hidden;
+        }
+
+        th{
+            background:#1f2937;
+            padding:15px;
+            text-align:left;
+        }
+
+        td{
+            padding:15px;
+            border-top:1px solid #1e293b;
+        }
+
+        tr:hover{
+            background:#1e293b;
+        }
+
+        .estado-publicado{
+            background:#14532d;
+            color:#4ade80;
+            padding:5px 10px;
+            border-radius:20px;
+            font-size:12px;
+        }
+
+        .estado-borrador{
+            background:#78350f;
+            color:#f59e0b;
+            padding:5px 10px;
+            border-radius:20px;
+            font-size:12px;
+        }
+
+        .acciones{
+            display:flex;
+            gap:8px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Latinoamérica<br>Comparte</h2>
+
+        <a href="/dashboard" class="menu-item">Dashboard</a>
+        <a href="/contactos" class="menu-item">Solicitudes</a>
+        <a href="/testimonios" class="menu-item">Testimonios</a>
+        <a href="/noticias" class="menu-item active">Noticias</a>
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+        <div class="topbar">
+
+            <h1>Gestión de Noticias</h1>
+
+            <a href="/noticias/crear" class="btn btn-primary">
+                + Nueva Noticia
+            </a>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+            <tr>
+                <th>Título</th>
+                <th>Resumen</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="n : ${noticias}">
+
+                <td th:text="${n.titulo}"></td>
+
+                <td th:text="${n.resumen}"></td>
+
+                <td th:text="${n.fechaPublicacion}"></td>
+
+                <td>
+
+                    <span
+                            th:if="${n.estado == 'Publicado'}"
+                            class="estado-publicado"
+                            th:text="${n.estado}">
+                    </span>
+
+                    <span
+                            th:if="${n.estado == 'Borrador'}"
+                            class="estado-borrador"
+                            th:text="${n.estado}">
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <div class="acciones">
+
+                        <a
+                                th:href="@{/noticias/ver/{id}(id=${n.idNoticia})}"
+                                class="btn btn-view">
+                            Ver
+                        </a>
+
+                        <a
+                                th:href="@{/noticias/editar/{id}(id=${n.idNoticia})}"
+                                class="btn btn-edit">
+                            Editar
+                        </a>
+
+                        <a
+                                th:href="@{/noticias/eliminar/{id}(id=${n.idNoticia})}"
+                                class="btn btn-delete">
+                            Eliminar
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
